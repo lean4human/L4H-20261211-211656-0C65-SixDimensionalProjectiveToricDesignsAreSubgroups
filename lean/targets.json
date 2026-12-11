@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211656-0C65-SixDimensionalProjectiveToricDesignsAreSubgroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "There is no uniformly weighted projective toric $2$-design $X$ in $P(T^6)$ with $|X|=36$ whose point set fails to be an additive subgroup of $P(T^6)$.",
+          "title": "The subgroup conjecture for projective toric two-designs in dimension six",
+          "value": "The conjecture arose from the search for a complete set of mutually unbiased bases in dimension six. Translating a cyclic design preserves its design property and can produce a point set that omits the additive identity, yielding a counterexample to the stated conjecture."
+        },
+        "zh": {
+          "statement": "在 $P(T^6)$ 中，不存在点数为 $36$ 且点集不构成 $P(T^6)$ 加法子群的等权射影环面 $2$ 设计。",
+          "title": "六维射影环面二设计的子群猜想",
+          "value": "这一猜想源于对六维完备互无偏基的研究。平移循环设计会保持设计性质，并可使平移后的点集不含加法单位元，从而得到原猜想的反例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph T. Iosue",
+          "T. C. Mooney",
+          "Adam Ehrenberg",
+          "Alexey V. Gorshkov"
+        ],
+        "locator": "Page fifteen, section four, subsection three, the unnumbered conjecture immediately after Conjecture Four dot Eight. The first paragraph of section five on page sixteen repeats the conjecture.",
+        "path": "README.md",
+        "prior_credit": "Joseph T. Iosue, T. C. Mooney, Adam Ehrenberg, and Alexey V. Gorshkov proposed the conjecture and established the modular Sidon set construction used for its counterexample.",
+        "revision": "2751d55879b7ad561a1f5ad0758e7f61526e7851",
+        "sha256": "4c1c31573a8f5daa9599100671c526b813a7d0d88b84fc5b3460bb057ff437f7"
+      },
+      "state": "preparing",
+      "target_digest": "a49ae297c868e232dee3a83eef8a4b45e4e72eb4cede6da6675a34974c356dd9"
+    }
+  }
 }
