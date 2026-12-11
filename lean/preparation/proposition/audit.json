@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero constraint is on the first coordinate of each point. A set of such points can omit the all-zero vector.",
+      "clause": "quotient-and-representatives",
+      "conclusion": "This identification preserves addition and is injective on the normalized representatives. It transports distinct points, the character moments and the subgroup predicate.",
+      "definitions": "The projective torus is the sixfold product of the angle circle modulo simultaneous addition of a phase. Subtracting the first phase identifies this quotient with the zero-first-coordinate subgroup.",
+      "dependencies": "The relevant source is Definition Two dot Four on page four and the representative discussion before Equation Five on page five. Lean uses Mathlib angles.",
+      "hypotheses": "The source fixes six phase coordinates and uses the diagonal circle for the quotient. Lean uses six Real.Angle coordinates and fixes coordinate zero in each representative.",
+      "nonvacuity": "Every class has a normalized representative obtained by subtracting its first phase, including classes whose original first phase is nonzero.",
+      "quantifiers": "Every point of the quotient has exactly one representative whose first phase is zero. The Lean condition ranges over every member of the finite set.",
+      "scope_and_credit": "The representative convention belongs to the four paper authors. A six-coordinate representative has five independent phases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinality condition excludes the empty set and guarantees that the scaling factor is nonzero. Finset removes multiplicity of points.",
+      "clause": "size-and-equal-weights",
+      "conclusion": "The two branches of the averaged character moment are one and zero. Their unnormalized counterparts in the Lean goal are thirty-six and zero.",
+      "definitions": "Uniform weight on such a set is one thirty-sixth at each point. Lean encodes this measure by a finite sum with one term per point and clears the common denominator.",
+      "dependencies": "The finite uniform specialization of Definition Two dot Five gives the average. The cardinality condition allows multiplication by thirty-six over the complex numbers.",
+      "hypotheses": "The size in the first conjunction is exactly thirty-six. The equal-weight condition is built into the coefficient of each summand in the displayed moment and the Lean sum.",
+      "nonvacuity": "Page fourteen reports size-six modular Sidon data modulo thirty-six. Proposition Three dot Five supplies cyclic designs of size thirty-six, so designs in the quantified class exist.",
+      "quantifiers": "Each candidate is a finite set of exactly thirty-six distinct points. Each point has the same prescribed weight.",
+      "scope_and_credit": "Thirty-six points and equal weights come from the unnumbered conjecture on page fifteen. The cyclic construction is background due to the same four authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated indices such as two copies of the same positive slot are included. There is no distinctness restriction on any pair of indices.",
+      "clause": "index-domain",
+      "conclusion": "Lean universally quantifies over all four indices and imposes the same moment for the corresponding slots after reindexing.",
+      "definitions": "The two positive slots and two negative slots specialize the two index tuples of length two in Definition Two dot Five.",
+      "dependencies": "Definition Two dot Five uses all index tuples, and Equation Five evaluates their Haar moments in first-phase-zero representatives.",
+      "hypotheses": "The coordinates range from one through six in the prose. Lean shifts to the six indices of Fin 6 with zero as the first coordinate.",
+      "nonvacuity": "The index domain contains six elements, and choosing the same index for all four positions is among the required checks.",
+      "quantifiers": "The equality is required for every ordered choice of four coordinates. Each coordinate is chosen independently and repetitions are allowed.",
+      "scope_and_credit": "This condition addresses strength two only. The six phase coordinates and the range of indices come from the four authors’ stated case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multisets retain repeated coordinates. Coincidence of the two matchings when all indices agree leaves the single equal branch in force.",
+      "clause": "second-moment",
+      "conclusion": "After clearing the factor of one thirty-sixth, the Lean sum gives thirty-six in the equal branch and zero otherwise. Its equality is in the complex numbers.",
+      "definitions": "The complex exponential evaluates the circle character of the first two phases minus the last two phases. The two Lean matchings express equality of the index multisets.",
+      "dependencies": "The formula is the uniform finite case of Equation Five on page five. Real.Angle.toCircle followed by coercion to the complex numbers evaluates the corresponding character.",
+      "hypotheses": "The moment uses the same coefficient for each point. Its Haar value is one precisely when the two multisets agree, and zero in the other branch.",
+      "nonvacuity": "In the equal-multiset case the phase sum cancels at each point and the complex character is one. The cardinality makes this sum equal to thirty-six.",
+      "quantifiers": "For every permitted four-index tuple, the sum ranges over every point of the candidate set with one summand per point.",
+      "scope_and_credit": "The moment identity represents the projective toric design of the four paper authors. The extra overlap test from Equation Twenty-Five belongs to a different question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A subgroup must contain the all-zero vector and be closed under addition and inversion. A translated point set can fail this predicate.",
+      "clause": "additive-subgroup",
+      "conclusion": "A counterexample has a point set unequal to the carrier of every such subgroup. The last Lean conjunct negates the existence of a subgroup with exactly that carrier.",
+      "definitions": "The zero-first-coordinate slice is an additive subgroup of the full phase-vector group. A subgroup with this carrier is therefore exactly a quotient subgroup under the representative isomorphism.",
+      "dependencies": "The quotient group definition on page four and the subgroup parameterization on page fourteen supply the group structure used in this reading.",
+      "hypotheses": "The carrier under test is the point set of the normalized candidate. The source imposes no separate assumption that the point set contains the additive identity.",
+      "nonvacuity": "The paper supplies cyclic designs with subgroup carriers. The subgroup predicate can thus hold even though the target asks whether it holds for every qualifying design.",
+      "quantifiers": "The subgroup predicate ranges over all additive subgroups of the ambient group of representative vectors. It tests equality of the whole carrier with the point set.",
+      "scope_and_credit": "The subgroup property is as stated by Iosue, Mooney, Ehrenberg and Gorshkov. The present target concerns the actual point set with that addition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero first coordinate on each point fixes the representative. The claim ranges over design point sets whether or not the set contains the all-zero vector.",
+      "clause": "nonexistence",
+      "conclusion": "The challenge is the nonexistence of a qualifying non-subgroup design. A witness satisfying all four conjuncts would establish the negation of the Lean target.",
+      "definitions": "The paper defines the diagonal quotient and the strength-two Haar moments. Lean uses the isomorphic normalized slice and the unnormalized finite sum.",
+      "dependencies": "The complete hypothesis and conclusion are anchored in the unnumbered paragraph on page fifteen and its restatement on page sixteen. Only standard Mathlib constructions appear in the target.",
+      "hypotheses": "The four conjuncts impose the size, normalized representatives, all required moments and failure to be a subgroup. The overlap condition is outside this conjecture.",
+      "nonvacuity": "The source reports cyclic designs derived from six-element Sidon data modulo thirty-six. The recorded translated example concerns this same size and dimension.",
+      "quantifiers": "The negated existential ranges over every exactly thirty-six-point design with equal weights on the six-coordinate projective torus and tests for a non-subgroup carrier.",
+      "scope_and_credit": "The four source authors proposed the exact dimension-six conjecture. Proposition Four dot Six is conditional on the existence of complete mutually unbiased bases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57ddab414a0fa90a60106a59a1cd778b0c48df5a87bc2b1acc2bcc795052430c",
+  "repository": "lean4human/L4H-20261211-211656-0C65-SixDimensionalProjectiveToricDesignsAreSubgroups",
+  "reviewer_operation": "site-review-1JxZBf-atdrt_Lcczjh-WMYnZYEiskewbXMsgsrxD60",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper explicitly states the dimension-six nonexistence conjecture on page fifteen, then repeats it on page sixteen. The frozen statement and its definitions cover the entire quantifier over equally weighted thirty-six-point designs, the diagonal quotient, all four-index character moments and the failure of the carrier to be an additive subgroup. Normalizing each representative and clearing the common weight denominator preserve these conditions in Lean. The restatement is read together with the explicit equal-weight condition in the original conjecture.",
+  "source_digest": "4c1c31573a8f5daa9599100671c526b813a7d0d88b84fc5b3460bb057ff437f7",
+  "target_id": "proposition"
+}

@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T=\\mathbb{R}/(2\\pi\\mathbb{Z})$ with addition, and let $P(T^6)=T^6/T$ be the quotient by the diagonal copy of $T$. Use the unique representative $\\varphi=(\\varphi_1,\\ldots,\\varphi_6)$ with $\\varphi_1=0$ for each point.",
+      "id": "quotient-and-representatives",
+      "lean_fragment": "Finset (Fin 6 → Real.Angle),\n    X.card = 36 ∧\n    (∀ φ ∈ X, φ 0 = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $X$ of $36$ points, each given weight $1/36$, is a projective toric $2$-design",
+      "id": "size-and-equal-weights",
+      "lean_fragment": "X.card = 36 ∧\n    (∀ φ ∈ X, φ 0 = 0) ∧\n    (∀ a b c d : Fin 6,\n      Finset.sum X (fun φ =>\n        (Real.Angle.toCircle (φ a + φ b - φ c - φ d) : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the following identity holds for all $a,b,c,d\\in\\{1,\\ldots,6\\}$, with repeated indices allowed.",
+      "id": "index-domain",
+      "lean_fragment": "∀ a b c d : Fin 6,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{1}{36}\\sum_{\\varphi\\in X}\n\\exp\\!\\bigl(\\mathrm{i}(\\varphi_a+\\varphi_b-\\varphi_c-\\varphi_d)\\bigr)\n=\n\\begin{cases}\n1 & \\text{if }\\{\\!\\{a,b\\}\\!\\}=\\{\\!\\{c,d\\}\\!\\},\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\n\nThe double braces denote multisets.",
+      "id": "second-moment",
+      "lean_fragment": "(∀ a b c d : Fin 6,\n      Finset.sum X (fun φ =>\n        (Real.Angle.toCircle (φ a + φ b - φ c - φ d) : ℂ)) =\n        (if (a = c ∧ b = d) ∨ (a = d ∧ b = c) then 36 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subgroup condition uses addition in the quotient group.",
+      "id": "additive-subgroup",
+      "lean_fragment": "(¬ ∃ H : AddSubgroup (Fin 6 → Real.Angle),\n      (H : Set (Fin 6 → Real.Angle)) = (X : Set (Fin 6 → Real.Angle)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is no uniformly weighted projective toric $2$-design $X$ in $P(T^6)$ with $|X|=36$ whose point set fails to be an additive subgroup of $P(T^6)$.",
+      "id": "nonexistence",
+      "lean_fragment": "¬ ∃ X : Finset (Fin 6 → Real.Angle),\n    X.card = 36 ∧\n    (∀ φ ∈ X, φ 0 = 0) ∧\n    (∀ a b c d : Fin 6,\n      Finset.sum X (fun φ =>\n        (Real.Angle.toCircle (φ a + φ b - φ c - φ d) : ℂ)) =\n        (if (a = c ∧ b = d) ∨ (a = d ∧ b = c) then 36 else 0)) ∧\n    (¬ ∃ H : AddSubgroup (Fin 6 → Real.Angle),\n      (H : Set (Fin 6 → Real.Angle)) = (X : Set (Fin 6 → Real.Angle)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2751d55879b7ad561a1f5ad0758e7f61526e7851",
+  "reading": {
+    "en": {
+      "contribution": "The target records the authors’ standalone conjecture that every equally weighted projective toric design of strength two with six phase coordinates and thirty-six points is an additive subgroup. It states the defining moments in normalized angle coordinates.",
+      "credit": "Joseph T. Iosue, T. C. Mooney, Adam Ehrenberg and Alexey V. Gorshkov posed the conjecture and established the modular Sidon construction of cyclic designs. The authors restate the dimension-six question in the conclusion.",
+      "motivation": "The paper studies whether a complete set of mutually unbiased bases can exist in dimension six. Such a set would yield an equally weighted projective toric design of strength two with thirty-six points whose point set is not a subgroup.",
+      "statement": "There is no uniformly weighted projective toric $2$-design $X$ in $P(T^6)$ with $|X|=36$ whose point set fails to be an additive subgroup of $P(T^6)$.",
+      "title": "The subgroup conjecture for projective toric two-designs in dimension six"
+    },
+    "zh": {
+      "contribution": "此目标记录原作者独立提出的猜想，断言六个相位坐标下具有三十六个点的等权二阶射影环面设计均为加法子群，并用首相位为零的代表写出定义所需的矩条件。",
+      "credit": "Joseph T. Iosue、T. C. Mooney、Adam Ehrenberg 和 Alexey V. Gorshkov 提出此猜想，并建立用模西顿集构造循环设计的方法。论文结语再次提出六维问题。",
+      "motivation": "论文研究六维完备互无偏基是否存在。若存在这样的基组，就会得到一个具有三十六个点的等权二阶射影环面设计，其点集不构成加法子群。",
+      "statement": "在 $P(T^6)$ 中，不存在点数为 $36$ 且点集不构成 $P(T^6)$ 加法子群的等权射影环面 $2$ 设计。",
+      "title": "六维射影环面二设计的子群猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211656-0C65-SixDimensionalProjectiveToricDesignsAreSubgroups",
+  "review_scope": {
+    "boundary_cases": "Repeated coordinate indices are included. Cardinality thirty-six permits clearing the denominator. The zero condition on a coordinate never requires the all-zero vector to be in the set.",
+    "correspondence": {
+      "conclusion": "Every qualifying set is an additive subgroup, expressed as the absence of a counterexample in both languages and in the Lean proposition.",
+      "correspondence": "The normalized slice identifies the quotient additively. The same four-index moments become an unweighted sum after clearing the common weight denominator. The subgroup predicate is preserved by the identification.",
+      "definitions": "Definitions Two dot Four and Two dot Five define the diagonal quotient and character moments. The first-phase normalization on page five is compatible with addition.",
+      "hypotheses": "The source fixes six phase coordinates, exactly thirty-six distinct points and equal weights. The moment test quantifies over every four-index tuple, including repetitions.",
+      "reviewer": "site-review-1JxZBf-atdrt_Lcczjh-WMYnZYEiskewbXMsgsrxD60",
+      "scope": "The fixed target is the unnumbered dimension-six claim. Conjecture Four dot Eight compares existence with complete mutually unbiased bases. Conjecture Four dot Nine imposes the overlap test.",
+      "source_statement": "The unnumbered conjecture on page fifteen, directly after Conjecture Four dot Eight, asserts that no equally weighted non-subgroup projective toric design of strength two has six phase coordinates and thirty-six points."
+    },
+    "dependencies": "The source correspondence uses Definitions Two dot Four and Two dot Five, Equation Five, and the page-fifteen conjecture. The Lean statement uses Mathlib angles, finite sets and additive subgroups.",
+    "domains": "Finite sets of six-coordinate vectors of angles, normalized by a zero first coordinate, represent the thirty-six-point subsets of the projective torus. The moment sums take values in the complex numbers.",
+    "nonvacuity": "Proposition Three dot Five and the modular Sidon data reported on page fourteen give examples of cyclic designs with the required size and dimension.",
+    "preparer": "site-publication-2751d55879b7ad561a1f5ad0758e7f61526e7851",
+    "reviewer": "site-review-1JxZBf-atdrt_Lcczjh-WMYnZYEiskewbXMsgsrxD60",
+    "source_sha256": "4c1c31573a8f5daa9599100671c526b813a7d0d88b84fc5b3460bb057ff437f7",
+    "target_digest": "a49ae297c868e232dee3a83eef8a4b45e4e72eb4cede6da6675a34974c356dd9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph T. Iosue",
+      "T. C. Mooney",
+      "Adam Ehrenberg",
+      "Alexey V. Gorshkov"
+    ],
+    "locator": "Page fifteen, section four, subsection three, the unnumbered conjecture immediately after Conjecture Four dot Eight. The first paragraph of section five on page sixteen repeats the conjecture.",
+    "path": "README.md",
+    "prior_credit": "Joseph T. Iosue, T. C. Mooney, Adam Ehrenberg, and Alexey V. Gorshkov proposed the conjecture and established the modular Sidon set construction used for its counterexample.",
+    "revision": "2751d55879b7ad561a1f5ad0758e7f61526e7851",
+    "sha256": "4c1c31573a8f5daa9599100671c526b813a7d0d88b84fc5b3460bb057ff437f7"
+  },
+  "source_digest": "4c1c31573a8f5daa9599100671c526b813a7d0d88b84fc5b3460bb057ff437f7",
+  "sources": {
+    "README.md": {
+      "sha256": "4c1c31573a8f5daa9599100671c526b813a7d0d88b84fc5b3460bb057ff437f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ¬ ∃ X : Finset (Fin 6 → Real.Angle),\n    X.card = 36 ∧\n    (∀ φ ∈ X, φ 0 = 0) ∧\n    (∀ a b c d : Fin 6,\n      Finset.sum X (fun φ =>\n        (Real.Angle.toCircle (φ a + φ b - φ c - φ d) : ℂ)) =\n        (if (a = c ∧ b = d) ∨ (a = d ∧ b = c) then 36 else 0)) ∧\n    (¬ ∃ H : AddSubgroup (Fin 6 → Real.Angle),\n      (H : Set (Fin 6 → Real.Angle)) = (X : Set (Fin 6 → Real.Angle)))\n",
+    "state": "preparing",
+    "target_digest": "a49ae297c868e232dee3a83eef8a4b45e4e72eb4cede6da6675a34974c356dd9"
+  },
+  "target_id": "proposition"
+}

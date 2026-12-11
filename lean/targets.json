@@ -24,6 +24,30 @@
           "value": "这一猜想源于对六维完备互无偏基的研究。平移循环设计会保持设计性质，并可使平移后的点集不含加法单位元，从而得到原猜想的反例。"
         }
       },
+      "review": {
+        "boundary_cases": "Repeated coordinate indices are included. Cardinality thirty-six permits clearing the denominator. The zero condition on a coordinate never requires the all-zero vector to be in the set.",
+        "correspondence": {
+          "conclusion": "Every qualifying set is an additive subgroup, expressed as the absence of a counterexample in both languages and in the Lean proposition.",
+          "correspondence": "The normalized slice identifies the quotient additively. The same four-index moments become an unweighted sum after clearing the common weight denominator. The subgroup predicate is preserved by the identification.",
+          "definitions": "Definitions Two dot Four and Two dot Five define the diagonal quotient and character moments. The first-phase normalization on page five is compatible with addition.",
+          "hypotheses": "The source fixes six phase coordinates, exactly thirty-six distinct points and equal weights. The moment test quantifies over every four-index tuple, including repetitions.",
+          "reviewer": "site-review-1JxZBf-atdrt_Lcczjh-WMYnZYEiskewbXMsgsrxD60",
+          "scope": "The fixed target is the unnumbered dimension-six claim. Conjecture Four dot Eight compares existence with complete mutually unbiased bases. Conjecture Four dot Nine imposes the overlap test.",
+          "source_statement": "The unnumbered conjecture on page fifteen, directly after Conjecture Four dot Eight, asserts that no equally weighted non-subgroup projective toric design of strength two has six phase coordinates and thirty-six points."
+        },
+        "dependencies": "The source correspondence uses Definitions Two dot Four and Two dot Five, Equation Five, and the page-fifteen conjecture. The Lean statement uses Mathlib angles, finite sets and additive subgroups.",
+        "domains": "Finite sets of six-coordinate vectors of angles, normalized by a zero first coordinate, represent the thirty-six-point subsets of the projective torus. The moment sums take values in the complex numbers.",
+        "evidence": {
+          "audit_sha256": "992c4d43ccc19449194f222b322f74788b0026e6636efe1da562073556674627",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57ddab414a0fa90a60106a59a1cd778b0c48df5a87bc2b1acc2bcc795052430c"
+        },
+        "nonvacuity": "Proposition Three dot Five and the modular Sidon data reported on page fourteen give examples of cyclic designs with the required size and dimension.",
+        "preparer": "site-publication-2751d55879b7ad561a1f5ad0758e7f61526e7851",
+        "reviewer": "site-review-1JxZBf-atdrt_Lcczjh-WMYnZYEiskewbXMsgsrxD60",
+        "source_sha256": "4c1c31573a8f5daa9599100671c526b813a7d0d88b84fc5b3460bb057ff437f7",
+        "target_digest": "a49ae297c868e232dee3a83eef8a4b45e4e72eb4cede6da6675a34974c356dd9"
+      },
       "source": {
         "authors": [
           "Joseph T. Iosue",
@@ -37,7 +61,7 @@
         "revision": "2751d55879b7ad561a1f5ad0758e7f61526e7851",
         "sha256": "4c1c31573a8f5daa9599100671c526b813a7d0d88b84fc5b3460bb057ff437f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a49ae297c868e232dee3a83eef8a4b45e4e72eb4cede6da6675a34974c356dd9"
     }
   }
